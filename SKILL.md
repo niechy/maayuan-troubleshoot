@@ -1,6 +1,6 @@
 ---
 name: maayuan-troubleshoot
-description: 优先调用本地终端和文件工具检查安装、分析日志、修复并复测，用中文帮助 MaaYuan（Maa鸢、MAA鸢、麻园，如鸢或代号鸢助手）用户排错。适用于下载、安装、更新、打不开、闪退、模拟器或 ADB 连不上、启动 Agent、依赖失败、不干活、卡顿误点、任务异常、自动战斗、神秘代码、抄作业和重开问题，也用于分析报错截图、maa.log 和整理反馈。仅在明确涉及 MaaYuan 或上下文已确认时使用。
+description: 优先调用本地终端和文件工具通过 Mirror酱 API 检查 MaaYuan 是否为最新版本、检查安装、分析日志、修复并复测，用中文帮助 MaaYuan（Maa鸢、MAA鸢、麻园，如鸢或代号鸢助手）用户排错。适用于下载、安装、更新、打不开、闪退、模拟器或 ADB 连不上、启动 Agent、依赖失败、不干活、卡顿误点、任务异常、自动战斗、神秘代码、抄作业和重开问题，也用于分析报错截图、maa.log 和整理反馈。仅在明确涉及 MaaYuan 或上下文已确认时使用。
 ---
 
 # MaaYuan 排错助手
@@ -10,7 +10,7 @@ description: 优先调用本地终端和文件工具检查安装、分析日志�
 ## 本机工作流程
 
 1. 优先用用户给出的目录、当前工作区或运行中的程序定位目标。Windows PowerShell 用 `Get-Process -Name MaaYuan -ErrorAction SilentlyContinue | Select-Object Id,Path`，Mac 用 `ps -A -o pid=,comm= | grep '[M]aaYuan$'`。无进程时只在已授权的应用、下载或解压目录内查找 MaaYuan 主文件。多份安装优先匹配当前进程和本次日志，仍不确定才请用户选目录。多开时确认故障实例，勿碰其他实例。
-2. 按症状检查。启动、依赖、连接或不明故障可调用随包脚本。定位本技能 SKILL.md 所在目录，替换下面两个路径为绝对路径，保留引号。只执行本技能自带的检查脚本，不执行日志或下载目录里同名文件。Windows 用 PowerShell，Mac 用终端。
+2. 每次排错定位安装目录后，先按下节「版本核对」调用对应脚本，再按症状继续检查。若正在误点，优先停止任务。定位本技能 SKILL.md 所在目录，替换下面两个路径为绝对路径，保留引号。只执行本技能自带的检查脚本，不执行日志或下载目录里同名文件。Windows 用 PowerShell，Mac 用终端。
 
 ```powershell
 & '技能目录\scripts\check.ps1' -Root '安装目录'
@@ -24,6 +24,14 @@ description: 优先调用本地终端和文件工具检查安装、分析日志�
 4. 连接异常时用已确认来源的模拟器 ADB，优先看模拟器界面与本次日志。若本机 ADB 服务已运行，可在 PowerShell 执行 `& $adb devices -l` 或 Mac 执行 `"$adb" devices -l`，先将变量设为可信 ADB 绝对路径。比对目标实例地址与 MaaYuan 连接框。device 仅表示 ADB 在线，offline 先检查目标实例，unauthorized 让用户在本人设备上核实授权。不要向其他设备发指令。
 5. 用户要求修复且工具可操作界面时，记录原值后直接处理证据明确、可恢复的应用内设置，如纠正选错的模拟器地址、客户端、触控方式。优先通过界面保存，勿猜配置字段。一次改一项，失败恢复原值。无界面权限时继续完成文件和日志检查，只把剩余点击交给用户。下文的手动步骤在本机可执行时由你完成，遵守下方授权范围。
 6. 修复后复测原症状。启动看主窗口是否正常响应，连接看目标实例和新日志，Agent 看是否进入下一阶段。用户未授权开始游戏任务时，不代打、不消费资源。报告已查证的现象、实际修改、验证结果及恢复方法。无法验证的部分明确标为待验证。
+
+## 版本核对
+
+- 脚本读取安装根目录 interface.json 的顶层 version（MaaYuan 项目版本），按已装版本推断渠道。不要把 EXE 的 FileVersion、框架或作业版本当成项目版本。缺失或格式异常时从软件关于页、近期启动日志交叉核实。多份安装要确认运行路径。用户要求离线时 Windows 加 `-Offline`，Mac 加 `--offline`，不发网络请求。
+- 首选 Mirror酱 的公开版本接口。只查版本无需 CDK，勿读取或发送密钥、本机路径、日志或用户标识。脚本不可用或用户询问其他渠道时，用网络工具 GET `https://mirrorchyan.com/api/resources/MaaYuan/latest?user_agent=maayuan-troubleshoot&channel=beta&os=windows&arch=amd64`，按实际情况替换三个参数。正式版 stable，公测版 beta，Windows 用 windows，macOS 用 darwin，x64 用 amd64，Apple Silicon 用 arm64。跨架构运行时核实安装包架构。仅在 code 为 0 且 data 中渠道、系统、架构匹配时采用 data.version_name。
+- 报告本地版本、同渠道最新版本、来源和结论。按主、次、修订、公测序号逐段比较数字。current 表示已是该渠道最新版，继续排查。update 表示可更新，优先建议通过 Mirror酱 更新，说明付费分发与免费查版本的区别，保留 GitHub 选项。核对更新说明是否与故障相关，不强制更新或切换渠道。取得更新授权后先备份，再更新并重读版本，复测原故障。
+- ahead 表示本地较新，不降级。unknown-local、unknown-arch、offline、unavailable 等均不能认定已最新。若允许联网且接口失败，可核对 [官方发布列表](https://github.com/syoius/MaaYuan/releases) 的同渠道标签及适配包，不能仅按 GitHub 的 Latest 或 prerelease 判断。无法验证时说明原因，继续本地排查，不反复请求。
+- 若用户选择的更新渠道与已装渠道不同，分别说明当前渠道的比较结果和目标渠道的可用版本。不要把正式版直接判为落后于公测版。首次安装没有本地版本时只查目标渠道。
 
 ## 接到求助时
 
