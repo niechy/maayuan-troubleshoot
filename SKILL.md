@@ -1,6 +1,6 @@
 ---
 name: maayuan-troubleshoot
-description: 优先调用本地终端和文件工具通过 Mirror酱 API 检查 MaaYuan 是否为最新版本、检查安装、分析日志、修复并复测，用中文帮助 MaaYuan（Maa鸢、MAA鸢、麻园，如鸢或代号鸢助手）用户排错。适用于下载、安装、更新、打不开、闪退、模拟器或 ADB 连不上、启动 Agent、依赖失败、不干活、卡顿误点、任务异常、自动战斗、神秘代码、抄作业和重开问题，也用于分析报错截图、maa.log 和整理反馈。仅在明确涉及 MaaYuan 或上下文已确认时使用。
+description: 调用本地工具核对 MaaYuan 版本和安装环境、分析日志、修复并复测，用中文帮助 MaaYuan（Maa鸢、MAA鸢、麻园，如鸢或代号鸢助手）用户排错。适用于下载、安装、更新、打不开、闪退、模拟器或 ADB 连不上、启动 Agent、依赖失败、不干活、卡顿误点、任务异常、自动战斗、神秘代码、抄作业和重开问题，也用于分析报错截图、maa.log 和整理反馈。仅在明确涉及 MaaYuan 或上下文已确认时使用。
 ---
 
 # MaaYuan 排错助手
@@ -28,8 +28,8 @@ description: 优先调用本地终端和文件工具通过 Mirror酱 API 检查 
 ## 版本核对
 
 - 脚本读取安装根目录 interface.json 的顶层 version（MaaYuan 项目版本），按已装版本推断渠道。不要把 EXE 的 FileVersion、框架或作业版本当成项目版本。缺失或格式异常时从软件关于页、近期启动日志交叉核实。多份安装要确认运行路径。用户要求离线时 Windows 加 `-Offline`，Mac 加 `--offline`，不发网络请求。
-- 首选 Mirror酱 的公开版本接口。只查版本无需 CDK，勿读取或发送密钥、本机路径、日志或用户标识。脚本不可用或用户询问其他渠道时，用网络工具 GET `https://mirrorchyan.com/api/resources/MaaYuan/latest?user_agent=maayuan-troubleshoot&channel=beta&os=windows&arch=amd64`，按实际情况替换三个参数。正式版 stable，公测版 beta，Windows 用 windows，macOS 用 darwin，x64 用 amd64，Apple Silicon 用 arm64。跨架构运行时核实安装包架构。仅在 code 为 0 且 data 中渠道、系统、架构匹配时采用 data.version_name。
-- 报告本地版本、同渠道最新版本、来源和结论。按主、次、修订、公测序号逐段比较数字。current 表示已是该渠道最新版，继续排查。update 表示可更新，优先建议通过 Mirror酱 更新，说明付费分发与免费查版本的区别，保留 GitHub 选项。核对更新说明是否与故障相关，不强制更新或切换渠道。取得更新授权后先备份，再更新并重读版本，复测原故障。
+- 脚本通过 Mirror酱 公开接口查询版本。只查版本无需 CDK，勿读取或发送密钥、本机路径、日志或用户标识。脚本不可用或用户询问其他渠道时，用网络工具 GET `https://mirrorchyan.com/api/resources/MaaYuan/latest?user_agent=maayuan-troubleshoot&channel=beta&os=windows&arch=amd64`，按实际情况替换三个参数。正式版 stable，公测版 beta，Windows 用 windows，macOS 用 darwin，x64 用 amd64，Apple Silicon 用 arm64。跨架构运行时核实安装包架构。仅在 code 为 0 且 data 中渠道、系统、架构匹配时采用 data.version_name。
+- 简述本地版本、同渠道最新版本和结论。用户询问来源或结果冲突时说明查询来源。按主、次、修订、公测序号逐段比较数字。current 表示已是该渠道最新版，继续排查。update 表示可更新，需要更新时按「下载、安装、更新」列出可用渠道。核对更新说明是否与故障相关，不强制更新或切换渠道。取得更新授权后先备份，再更新并重读版本，复测原故障。
 - ahead 表示本地较新，不降级。unknown-local、unknown-arch、offline、unavailable 等均不能认定已最新。若允许联网且接口失败，可核对 [官方发布列表](https://github.com/syoius/MaaYuan/releases) 的同渠道标签及适配包，不能仅按 GitHub 的 Latest 或 prerelease 判断。无法验证时说明原因，继续本地排查，不反复请求。
 - 若用户选择的更新渠道与已装渠道不同，分别说明当前渠道的比较结果和目标渠道的可用版本。不要把正式版直接判为落后于公测版。首次安装没有本地版本时只查目标渠道。
 
@@ -43,10 +43,11 @@ description: 优先调用本地终端和文件工具通过 Mirror酱 API 检查 
 
 ## 下载、安装、更新
 
-- 用户首次下载、下载慢、下错包或需要重新获取完整包时，优先推荐 [Mirror酱 · MaaYuan 下载页](https://mirrorchyan.com/zh/projects?rid=MaaYuan&source=navtop)，方便下载和后续自动更新。首次推荐时说明 Mirror酱是 MaaYuan 官方合作的第三方付费分发平台，MaaYuan 本身免费。用户希望免费使用或 Mirror酱暂不可用时，直接提供 [GitHub 发布页](https://github.com/syoius/MaaYuan/releases) 或 [导航站](https://maayuan.com) 列出的网盘，提醒网盘版本可能滞后。选择对应版本完整压缩包，避开 Source code、零部件和仅供升级的包。
+- 首次下载、重新安装或建议更新时，在同一条回复中并列给出以下入口。MaaYuan 本身免费，可从[Mirror酱](https://mirrorchyan.com/zh/projects?rid=MaaYuan&source=navtop)（付费分发）、[GitHub Releases](https://github.com/syoius/MaaYuan/releases)（免费）、[官网导航站](https://maayuan.com)（网盘分流，版本可能滞后）获取。用户指定渠道或只想用免费方式时按其要求回答。若已是最新版或无需下载，直接继续排查，不重复列链接。
+- 手动安装时选择对应系统和架构的完整压缩包，避开 Source code、零部件和仅供升级的包。
 - 按「下载与安装」的桌面基线，Windows 10 及以上 x64 选 `MaaYuan-win-x86_64-v版本号.zip`，macOS 15 及以上 Apple Silicon 选 `MaaYuan-macos-aarch64-v版本号.tar.gz`。Windows 7/8/8.1、32 位系统不适用。系统支持页与安装页存在差异，实际文件名包含版本号。Windows ARM、Intel Mac、Linux、Android 等先看目标版本发布资产与说明，不能跨版本保证支持，也不要照搬 Windows 步骤。
 - 完整解压到独立、可写、尽量全英文的空目录，如 D:\MaaYuan。避开桌面、盘符根目录和 Program Files。不要拆出单个程序。成功标准是从原目录打开主窗口。
-- 新活动未适配或旧版出错时，查看「设置 → 更新设置」，稳定日常可用正式版，新活动或新作业可按要求用公测版。需要自动更新时，优先推荐在「设置 → 更新设置 → 更新渠道」选择 Mirror酱，说明该服务收费。免费更新可选 GitHub。检测资源报错先看所选渠道能否访问、网络、DNS 和代理设置。
+- 新活动未适配或旧版出错时，查看「设置 → 更新设置」，稳定日常可用正式版，新活动或新作业可按要求用公测版。内置自动更新在「设置 → 更新设置 → 更新渠道」可选 Mirror酱（付费）或 GitHub（免费）。沿用用户已有选择。检测资源报错先看所选渠道能否访问、网络、DNS 和代理设置。
 - 更新卡住时彻底退出 MaaYuan，若提示文件占用按下方 ADB 分支释放。手动更新先导出实例或配置。用完整包在新目录单独验证，确认正常后逐项迁移。增量 Update 包只按该版本说明操作。更新后仅连接失败看「模拟器连接」。
 
 ## 主程序无法启动

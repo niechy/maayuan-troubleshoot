@@ -16,4 +16,6 @@
 
 Windows PowerShell 和 macOS Shell 脚本只读检查本机环境和近期日志关键词。助手可结合本地工具继续定位故障、调整获准修改的设置并复测。涉及安装、提权、结束进程、覆盖文件或对外提交信息时，请先核对操作范围。分享日志前请移除个人信息和连接码。
 
-下载和自动更新 MaaYuan 优先推荐 [Mirror酱](https://mirrorchyan.com/zh/projects?rid=MaaYuan&source=navtop)，该服务收费。MaaYuan 本身免费，也可从 [项目发布页](https://github.com/syoius/MaaYuan/releases) 获取。
+## MaaYuan 下载与更新
+
+MaaYuan 本身免费，可从[Mirror酱](https://mirrorchyan.com/zh/projects?rid=MaaYuan&source=navtop)（付费分发）、[GitHub Releases](https://github.com/syoius/MaaYuan/releases)（免费）、[官网导航站](https://maayuan.com)（网盘分流，版本可能滞后）获取。软件内的自动更新渠道可选 Mirror酱 或 GitHub。
