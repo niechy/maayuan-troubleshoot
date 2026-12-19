@@ -1,0 +1,71 @@
+{
+  "issue": {
+    "download": "下载安装失败",
+    "startup": "打不开或闪退",
+    "dll": "运行库或 DLL 报错",
+    "update": "更新失败",
+    "resource": "资源加载失败",
+    "connect": "模拟器连接失败",
+    "adb": "ADB 占用或异常",
+    "agent": "Agent 启动失败",
+    "dependency": "依赖安装失败",
+    "idle": "任务无动作",
+    "misclick": "识别或点击错误",
+    "slow": "截图或触控卡顿",
+    "launch": "游戏启动失败",
+    "daily": "日常任务失败",
+    "battle": "自动战斗中断",
+    "import": "作业导入失败",
+    "retry": "作业重开失败",
+    "other": "其他故障"
+  },
+  "fix": {
+    "package": "重新解压完整安装包",
+    "arch": "更换匹配架构的安装包",
+    "runtime": "安装或修复运行库",
+    "path": "调整安装目录",
+    "update": "升级版本",
+    "resource": "重下全量资源",
+    "network": "恢复网络连接",
+    "restart": "重启程序或模拟器",
+    "adb": "重启或更换 ADB",
+    "instance": "纠正实例地址或端口",
+    "permission": "修正运行权限",
+    "dependency": "修复 Python 依赖",
+    "display": "调整分辨率或 DPI",
+    "keepalive": "关闭后台保活",
+    "touch": "切换触控方式",
+    "gpu": "调整 GPU 加速",
+    "language": "修正语言或客户端",
+    "task": "调整任务选项或顺序",
+    "screen": "纠正任务起始界面",
+    "homework": "重新导入或激活兼容作业",
+    "delay": "调整操作延时",
+    "team": "纠正队伍配置",
+    "retry": "调整重开指令或识别参数",
+    "rotation": "关闭自动旋转",
+    "refresh": "重新保存自定义连接",
+    "accelerator": "调整加速器设置",
+    "layout": "调整游戏界面布局"
+  },
+  "platform": {
+    "win": "Windows",
+    "mac": "macOS",
+    "other": "其他或未确认"
+  },
+  "emulator": {
+    "mumu": "MuMu",
+    "ld": "雷电",
+    "blue": "蓝叠",
+    "nox": "夜神",
+    "other": "其他或不适用"
+  },
+  "result": {
+    "window": "主窗口恢复响应",
+    "connect": "已连接正确实例",
+    "task": "原失败任务执行正常",
+    "agent": "依赖安装或 Agent 启动成功",
+    "update": "更新成功",
+    "user": "使用者确认原问题已解决"
+  }
+}
