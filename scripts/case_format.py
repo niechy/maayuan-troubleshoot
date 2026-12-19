@@ -10,14 +10,14 @@ privacy=re.compile(
     r'@|https?[:：]|www\.|[a-z]:[\\/]|\\\\|(?:^|[\s（(：:=])/(?:[\w.-]+/)|'
     r'(?:users|home|documents and settings)[\\/]|(?:\d{1,3}\.){3}\d{1,3}|'
     r'(?:[0-9a-f]{0,4}:){3,}|(?:[0-9a-f]{2}[-:]){5}[0-9a-f]{2}|'
-    r'\d{7,}|[a-z0-9_+=-]{32,}|(?:\bpid|\buid|cdk|token|password|cookie|authorization|secret|api[_ -]?key|bearer|用户名|账号|昵称|设备名|密钥|密码|手机号|微信|QQ号|主机名|进程号)\s*[:= ]*\s*[a-z0-9_\u4e00-\u9fff]|'
+    r'\d{7,}|[a-z0-9_+=-]{32,}|(?:\bpid|\buid|cdk|token|password|cookie|authorization|secret|api[_ -]?key|bearer|用户名|账号|昵称|设备名|密钥|密码|手机号|微信|QQ号|主机名|进程号)(?!\s*[:= ]*\s*xxx(?:$|[\s,;。，；、)]))\s*[:= ]*\s*[a-z0-9_\u4e00-\u9fff]|'
     r'[<>\x60]|-----BEGIN|!\[|\]\(|\d{1,2}:\d{2}(?::\d{2})?', re.I)
 
 def validate(raw):
     if len(raw)>262144:
         raise ValueError('Report exceeds 256 KiB')
     lines=raw.decode('utf8').split('\n')
-    if lines[:2]!=['# MaaYuan 排错案例','- 技能版本：1.3.0'] or lines[-1]!='':
+    if len(lines)<6 or lines[0]!='# MaaYuan 排错案例' or lines[1] not in ('- 技能版本：1.3.0','- 技能版本：1.3.1') or lines[-1]!='':
         raise ValueError('Check header and final newline')
     for i,key,title in [(2,'issue','现象分类'),(3,'fix','措施分类')]:
         if lines[i] not in {'- '+title+'：'+v for v in codes[key].values()}:
