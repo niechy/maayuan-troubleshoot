@@ -4,7 +4,7 @@
 
 ## 下载与使用
 
-从 [最新发布](https://github.com/niechy/maayuan-troubleshoot/releases/latest) 下载附件 **maayuan-troubleshoot.zip**，保留 SKILL.md 和 scripts 目录的相对位置。在支持本地技能的客户端中导入，按需授权访问 MaaYuan 安装目录及运行本地命令。
+从 [最新发布](https://github.com/niechy/maayuan-troubleshoot/releases/latest) 下载附件 **maayuan-troubleshoot.zip**，保留 SKILL.md 和 scripts 目录的相对位置。在支持本地技能的客户端中导入，将 MaaYuan 安装目录添加到工作区。需要千问办公直接读取本机日志、执行检查和协助修复时，请在信任该技能的前提下选择「全部权限」或「完全访问」。排错结束后可以恢复原权限。也可选择手动排查。开启权限不会自动同意提交案例。
 
 可以直接说「MaaYuan 更新后连不上 MuMu，请检查本机日志和连接设置」或「抄作业十几秒就结束了，帮我排查」。
 
